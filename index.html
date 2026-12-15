@@ -6,7 +6,7 @@
     <title>Dx7Silent - Top Up Free Fire & Mobile Legends</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome untuk Ikon Gaming & UI -->
+    <!-- Font Awesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Orbitron & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
@@ -60,7 +60,6 @@
             background: linear-gradient(145deg, rgba(0, 240, 255, 0.12) 0%, rgba(17, 22, 34, 0.9) 100%) !important;
             box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
         }
-        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -102,7 +101,6 @@
                     <span>Layanan Manual Aktif</span>
                 </div>
                 
-                <!-- Tombol Admin Kecil / Tersembunyi -->
                 <button id="adminNavBtn" onclick="handleAdminNavClick()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-cyan-400 text-xs font-medium transition flex items-center gap-1.5" title="Akses Dashboard Admin">
                     <i class="fa-solid fa-shield-halved"></i>
                     <span id="adminNavText">Admin</span>
@@ -137,7 +135,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 
-                <!-- Kolom Kiri: Langkah 1 & 2 -->
+                <!-- Kolom Kiri: Langkah 1, 2, & 3 -->
                 <div class="lg:col-span-7 space-y-6">
                     
                     <!-- STEP 1: Pilih Game -->
@@ -235,9 +233,6 @@
                         <!-- Grid Paket Diamond -->
                         <div id="packagesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                             <!-- Diisi otomatis via JavaScript -->
-                            <div class="col-span-full py-8 text-center text-slate-400 text-sm">
-                                <i class="fa-solid fa-spinner fa-spin mr-2 text-cyan-400"></i> Memuat daftar paket...
-                            </div>
                         </div>
                     </section>
 
@@ -316,14 +311,17 @@
             <!-- Header Dashboard Admin -->
             <div class="bg-[#111622] border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <span class="px-2.5 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-bold uppercase">Admin Mode</span>
                         <h2 class="font-cyber text-xl font-bold text-white">Dashboard Dx7Silent</h2>
+                        <span id="dbStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                            <i class="fa-solid fa-hard-drive mr-1"></i> Mode Lokal (Perangkat Ini)
+                        </span>
                     </div>
-                    <p class="text-xs text-slate-400 mt-1">Kelola pesanan masuk secara real-time dan atur daftar harga paket.</p>
+                    <p class="text-xs text-slate-400 mt-1">Kelola pesanan masuk, atur harga paket, dan hubungkan database cloud agar sinkron antar HP.</p>
                 </div>
 
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-2.5 shrink-0">
                     <button onclick="switchView('store')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition flex items-center gap-1.5">
                         <i class="fa-solid fa-store"></i> Lihat Toko
                     </button>
@@ -334,7 +332,7 @@
             </div>
 
             <!-- Navigasi Tab Admin -->
-            <div class="flex gap-2 border-b border-slate-800 pb-2">
+            <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
                 <button id="tabBtnOrders" onclick="switchAdminTab('orders')" class="px-4 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 font-semibold text-sm flex items-center gap-2 transition">
                     <i class="fa-solid fa-inbox"></i>
                     <span>Pesanan Masuk</span>
@@ -344,23 +342,26 @@
                     <i class="fa-solid fa-tags"></i>
                     <span>Pengaturan Harga & Paket</span>
                 </button>
+                <button id="tabBtnDatabase" onclick="switchAdminTab('database')" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white font-semibold text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Koneksi Database Online</span>
+                </button>
             </div>
 
-            <!-- TAB 1: DAFTAR PESANAN MASUK (REAL-TIME) -->
+            <!-- TAB 1: DAFTAR PESANAN MASUK -->
             <div id="adminOrdersTab" class="space-y-4">
                 <div class="flex items-center justify-between">
                     <h3 class="font-bold text-white text-base flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
                         Antrean Pesanan Pelanggan
                     </h3>
-                    <span class="text-xs text-slate-400">Otomatis diperbarui real-time</span>
+                    <button onclick="manualRefreshData()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-medium flex items-center gap-1.5 transition">
+                        <i id="refreshIcon" class="fa-solid fa-rotate"></i> Refresh Data
+                    </button>
                 </div>
 
                 <div id="ordersListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Daftar pesanan akan dirender di sini -->
-                    <div class="col-span-full bg-[#111622] border border-slate-800 rounded-2xl p-8 text-center text-slate-400 text-sm">
-                        Belum ada pesanan masuk saat ini.
-                    </div>
+                    <!-- Daftar pesanan dirender di sini -->
                 </div>
             </div>
 
@@ -404,9 +405,7 @@
                         <h4 class="font-bold text-orange-400 text-base mb-3 flex items-center gap-2">
                             <i class="fa-solid fa-fire"></i> Daftar Harga Free Fire
                         </h4>
-                        <div id="adminFfPackages" class="space-y-2.5">
-                            <!-- Item paket FF -->
-                        </div>
+                        <div id="adminFfPackages" class="space-y-2.5"></div>
                     </div>
 
                     <!-- Paket Mobile Legends -->
@@ -414,12 +413,61 @@
                         <h4 class="font-bold text-blue-400 text-base mb-3 flex items-center gap-2">
                             <i class="fa-solid fa-shield-halved"></i> Daftar Harga Mobile Legends
                         </h4>
-                        <div id="adminMlPackages" class="space-y-2.5">
-                            <!-- Item paket ML -->
-                        </div>
+                        <div id="adminMlPackages" class="space-y-2.5"></div>
                     </div>
                 </div>
 
+            </div>
+
+            <!-- TAB 3: KONEKSI DATABASE ONLINE (FIREBASE RTDB) -->
+            <div id="adminDatabaseTab" class="hidden space-y-6">
+                <div class="bg-[#111622] border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+                    <div>
+                        <h3 class="font-bold text-white text-base sm:text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-server text-cyan-400"></i>
+                            Sinkronisasi Pesanan Antar HP (Firebase Realtime Database)
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                            Agar pesanan yang dibuat pembeli dari HP mereka langsung muncul di HP Admin (dan perubahan harga langsung tampil di semua pembeli), tempelkan <strong>URL Firebase Realtime Database</strong> gratis Anda di bawah ini.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="block text-xs font-semibold text-slate-200">
+                            URL Firebase Realtime Database Anda:
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="url" id="firebaseUrlInput" placeholder="https://nama-project-default-rtdb.asia-southeast1.firebasedatabase.app" 
+                                class="flex-grow px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 text-white text-xs sm:text-sm font-mono outline-none">
+                            <button onclick="saveFirebaseUrl()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-bold text-xs sm:text-sm shadow-neon transition shrink-0">
+                                <i class="fa-solid fa-plug-circle-check mr-1.5"></i> Simpan & Hubungkan
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <button onclick="testFirebaseConnection()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-medium transition">
+                                <i class="fa-solid fa-vial mr-1"></i> Test Koneksi
+                            </button>
+                            <button onclick="clearFirebaseUrl()" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-rose-950/50 border border-slate-800 text-slate-400 hover:text-rose-300 text-xs font-medium transition">
+                                Putuskan / Kembali ke Mode Lokal
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panduan Singkat Cara Mendapatkan URL Gratis -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2.5 text-xs text-slate-300">
+                        <div class="font-bold text-cyan-400 flex items-center gap-2">
+                            <i class="fa-solid fa-book-open"></i> Cara Mendapatkan URL Database Gratis (2 Menit):
+                        </div>
+                        <ol class="list-decimal list-inside space-y-1.5 text-slate-400 leading-relaxed">
+                            <li>Buka <a href="https://console.firebase.google.com/" target="_blank" class="text-cyan-400 underline">console.firebase.google.com</a> di browser HP Anda lalu login dengan akun Google.</li>
+                            <li>Ketuk <strong>Create a project</strong>, beri nama bebas (misal: <code class="text-slate-200">dx7silent</code>), lalu lanjutkan sampai selesai.</li>
+                            <li>Buka menu <strong>Build</strong> &gt; <strong>Realtime Database</strong>, lalu ketuk <strong>Create Database</strong>.</li>
+                            <li>Pilih lokasi server terdekat (misal Singapore), pilih <strong>Start in test mode</strong>, lalu ketuk <strong>Enable</strong>.</li>
+                            <li>Salin link yang muncul di bagian atas tabel data (berakhiran <code class="text-slate-200">.firebasedatabase.app</code>) lalu tempelkan di kolom di atas!</li>
+                            <li><strong class="text-amber-300">Tips Permanen:</strong> Setelah link berhasil terhubung, Anda juga bisa menyalin link tersebut ke dalam file <code class="text-slate-200">index.html</code> di GitHub pada bagian <code class="text-cyan-300">DEFAULT_FIREBASE_URL</code> agar semua pengunjung otomatis terhubung!</li>
+                        </ol>
+                    </div>
+                </div>
             </div>
 
         </div>
@@ -486,9 +534,7 @@
                 </p>
             </div>
 
-            <div id="modalOrderSummary" class="bg-slate-900/90 rounded-xl p-3 text-left text-xs space-y-1 text-slate-300 border border-slate-800">
-                <!-- Detail ringkasan -->
-            </div>
+            <div id="modalOrderSummary" class="bg-slate-900/90 rounded-xl p-3 text-left text-xs space-y-1 text-slate-300 border border-slate-800"></div>
 
             <button onclick="closeModal('orderSuccessModal')" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-sm transition">
                 Mengerti, Saya Tunggu WhatsApp Admin
@@ -496,31 +542,31 @@
         </div>
     </div>
 
-    <!-- Toast Notification (Pengganti alert) -->
+    <!-- Toast Notification -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-    <!-- ==================== FIREBASE & APP LOGIC ==================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <!-- ==================== SCRIPT LOGIKA APLIKASI ==================== -->
+    <script>
+        /**
+         * ============================================================================
+         * PENGATURAN DATABASE ONLINE (FIREBASE REALTIME DATABASE)
+         * ============================================================================
+         * Tempelkan URL Firebase Realtime Database Anda di dalam tanda kutip di bawah ini
+         * agar semua pengunjung otomatis terhubung ke database Anda.
+         * Contoh: const DEFAULT_FIREBASE_URL = "https://dx7silent-default-rtdb.asia-southeast1.firebasedatabase.app";
+         * Jika dikosongkan (""), web tetap berjalan normal tanpa error menggunakan penyimpanan browser!
+         */
+        const DEFAULT_FIREBASE_URL = "";
 
-        // Konfigurasi Firebase dari Environment
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'dx7silent-topup-store';
+        // Kunci Penyimpanan Lokal
+        const STORAGE_KEYS = {
+            PACKAGES: 'dx7silent_packages_v1',
+            ORDERS: 'dx7silent_orders_v1',
+            FIREBASE_URL: 'dx7silent_firebase_url_v1'
+        };
 
-        let app, auth, db;
-        let currentUser = null;
-
-        // State Aplikasi
-        let selectedGame = 'ff'; // 'ff' atau 'ml'
-        let selectedPackage = null;
-        let packagesData = [];
-        let ordersData = [];
-        let isAdminLoggedIn = false;
-
-        // Data Default Awal jika database masih kosong
-        const DEFAULT_PACKAGES = [
+        // Daftar Paket Default Awal
+        const INITIAL_PACKAGES = [
             // Free Fire
             { id: 'ff_5', game: 'ff', name: '5 Diamonds', price: 1000 },
             { id: 'ff_12', game: 'ff', name: '12 Diamonds', price: 2000 },
@@ -541,79 +587,131 @@
             { id: 'ml_wdp', game: 'ml', name: 'Weekly Diamond Pass', price: 28000 }
         ];
 
-        // Inisialisasi Firebase & Auth (RULE 3: Auth Before Queries)
+        // State Aplikasi
+        let selectedGame = 'ff';
+        let selectedPackage = null;
+        let packagesData = [];
+        let ordersData = [];
+        let isAdminLoggedIn = false;
+        let syncInterval = null;
+
+        // Mendapatkan URL Firebase aktif (dari DEFAULT_FIREBASE_URL atau localStorage)
+        function getActiveFirebaseUrl() {
+            const savedUrl = localStorage.getItem(STORAGE_KEYS.FIREBASE_URL);
+            const rawUrl = (savedUrl && savedUrl.trim() !== '') ? savedUrl.trim() : DEFAULT_FIREBASE_URL.trim();
+            if (!rawUrl) return '';
+            // Hapus tanda slash '/' di akhir URL jika ada
+            return rawUrl.replace(/\/+$/, '');
+        }
+
+        // Inisialisasi Aplikasi saat halaman dibuka
         async function initApp() {
-            if (!firebaseConfig) {
-                showToast("Konfigurasi database tidak ditemukan.", "error");
-                packagesData = [...DEFAULT_PACKAGES];
-                renderStorePackages();
-                return;
+            // Muat data lokal terlebih dahulu agar tampilan langsung muncul instan tanpa loading lama
+            loadFromLocalStorage();
+            renderStorePackages();
+            updateOrderSummary();
+            updateDatabaseBadge();
+
+            // Jika Firebase URL tersedia, sinkronkan dengan cloud secara otomatis
+            const fbUrl = getActiveFirebaseUrl();
+            if (fbUrl) {
+                document.getElementById('firebaseUrlInput').value = fbUrl;
+                await syncFromCloud(true);
+                startAutoSync();
             }
+        }
 
+        // Memuat data dari LocalStorage (Fallback agar tidak pernah error)
+        function loadFromLocalStorage() {
             try {
-                app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                // Autentikasi terlebih dahulu
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
+                const storedPkgs = localStorage.getItem(STORAGE_KEYS.PACKAGES);
+                if (storedPkgs) {
+                    packagesData = JSON.parse(storedPkgs);
                 } else {
-                    await signInAnonymously(auth);
+                    packagesData = [...INITIAL_PACKAGES];
+                    localStorage.setItem(STORAGE_KEYS.PACKAGES, JSON.stringify(packagesData));
                 }
 
-                onAuthStateChanged(auth, async (user) => {
-                    if (user) {
-                        currentUser = user;
-                        await ensureDefaultPackages();
-                        listenToPackages();
-                        listenToOrders();
-                    }
-                });
-            } catch (error) {
-                console.error("Firebase Init Error:", error);
-                showToast("Gagal terhubung ke server cloud.", "error");
+                const storedOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+                ordersData = storedOrders ? JSON.parse(storedOrders) : [];
+            } catch (e) {
+                packagesData = [...INITIAL_PACKAGES];
+                ordersData = [];
             }
+            sortData();
+            updateOrderBadge();
         }
 
-        // Pastikan paket default tersedia di Firestore jika koleksi masih kosong
-        async function ensureDefaultPackages() {
-            if (!currentUser) return;
-            // RULE 1: Strict Path
-            const pkgColRef = collection(db, 'artifacts', appId, 'public', 'data', 'packages');
+        function savePackagesToLocal() {
             try {
-                const snapshot = await getDocs(pkgColRef);
-                if (snapshot.empty) {
-                    for (const pkg of DEFAULT_PACKAGES) {
-                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'packages', pkg.id);
-                        await setDoc(docRef, {
-                            game: pkg.game,
-                            name: pkg.name,
-                            price: pkg.price
-                        });
-                    }
-                }
-            } catch (err) {
-                console.error("Error seeding default packages:", err);
-            }
+                localStorage.setItem(STORAGE_KEYS.PACKAGES, JSON.stringify(packagesData));
+            } catch (e) {}
         }
 
-        // Listener Real-time untuk Daftar Paket & Harga
-        function listenToPackages() {
-            if (!currentUser) return;
-            const pkgColRef = collection(db, 'artifacts', appId, 'public', 'data', 'packages');
-            
-            // RULE 2: No Complex Queries (Fetch all, sort in JS)
-            onSnapshot(pkgColRef, (snapshot) => {
-                const list = [];
-                snapshot.forEach((docSnap) => {
-                    list.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                // Urutkan berdasarkan harga termurah di JS
-                list.sort((a, b) => Number(a.price) - Number(b.price));
-                packagesData = list;
+        function saveOrdersToLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(ordersData));
+            } catch (e) {}
+        }
 
-                // Perbarui pilihan paket jika harga berubah
+        function sortData() {
+            packagesData.sort((a, b) => Number(a.price) - Number(b.price));
+            ordersData.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        }
+
+        // ==================== SINKRONISASI CLOUD (FIREBASE REST API) ====================
+
+        function startAutoSync() {
+            if (syncInterval) clearInterval(syncInterval);
+            syncInterval = setInterval(() => {
+                if (getActiveFirebaseUrl()) {
+                    syncFromCloud(true);
+                }
+            }, 6000); // Sinkron setiap 6 detik
+        }
+
+        async function syncFromCloud(silent = false) {
+            const fbUrl = getActiveFirebaseUrl();
+            if (!fbUrl) return;
+
+            try {
+                // 1. Ambil daftar paket dari cloud
+                const pkgRes = await fetch(`${fbUrl}/packages.json`);
+                if (pkgRes.ok) {
+                    const pkgJson = await pkgRes.json();
+                    if (pkgJson && typeof pkgJson === 'object') {
+                        const cloudPkgs = Object.keys(pkgJson).map(key => ({
+                            id: key,
+                            ...pkgJson[key]
+                        }));
+                        if (cloudPkgs.length > 0) {
+                            packagesData = cloudPkgs;
+                            savePackagesToLocal();
+                        }
+                    } else if (pkgJson === null) {
+                        // Jika database cloud masih kosong, unggah paket default ke cloud
+                        await pushAllPackagesToCloud();
+                    }
+                }
+
+                // 2. Ambil daftar pesanan dari cloud
+                const ordRes = await fetch(`${fbUrl}/orders.json`);
+                if (ordRes.ok) {
+                    const ordJson = await ordRes.json();
+                    if (ordJson && typeof ordJson === 'object') {
+                        ordersData = Object.keys(ordJson).map(key => ({
+                            id: key,
+                            ...ordJson[key]
+                        }));
+                    } else {
+                        ordersData = [];
+                    }
+                    saveOrdersToLocal();
+                }
+
+                sortData();
+
+                // Update pilihan paket jika harga berubah
                 if (selectedPackage) {
                     const updated = packagesData.find(p => p.id === selectedPackage.id);
                     selectedPackage = updated || null;
@@ -621,35 +719,106 @@
                 }
 
                 renderStorePackages();
-                if (isAdminLoggedIn) {
-                    renderAdminPackages();
-                }
-            }, (error) => {
-                console.error("Error listening packages:", error);
-            });
-        }
-
-        // Listener Real-time untuk Pesanan Masuk
-        function listenToOrders() {
-            if (!currentUser) return;
-            const ordersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
-
-            onSnapshot(ordersColRef, (snapshot) => {
-                const list = [];
-                snapshot.forEach((docSnap) => {
-                    list.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                // Urutkan dari pesanan terbaru (createdAt descending) di JS
-                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                ordersData = list;
-
                 updateOrderBadge();
                 if (isAdminLoggedIn) {
                     renderAdminOrders();
+                    renderAdminPackages();
                 }
-            }, (error) => {
-                console.error("Error listening orders:", error);
+
+                if (!silent) {
+                    showToast("Data berhasil disinkronkan dengan server online!", "success");
+                }
+            } catch (error) {
+                console.warn("Cloud sync warning:", error);
+                if (!silent) {
+                    showToast("Gagal terhubung ke URL Firebase. Periksa kembali URL Anda.", "error");
+                }
+            }
+        }
+
+        async function pushAllPackagesToCloud() {
+            const fbUrl = getActiveFirebaseUrl();
+            if (!fbUrl) return;
+            const payload = {};
+            packagesData.forEach(pkg => {
+                payload[pkg.id] = {
+                    game: pkg.game,
+                    name: pkg.name,
+                    price: Number(pkg.price)
+                };
             });
+            try {
+                await fetch(`${fbUrl}/packages.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (e) {}
+        }
+
+        window.manualRefreshData = async function() {
+            const icon = document.getElementById('refreshIcon');
+            icon.classList.add('fa-spin');
+            const fbUrl = getActiveFirebaseUrl();
+            if (fbUrl) {
+                await syncFromCloud(false);
+            } else {
+                loadFromLocalStorage();
+                renderAdminOrders();
+                showToast("Daftar pesanan lokal diperbarui.", "info");
+            }
+            setTimeout(() => icon.classList.remove('fa-spin'), 500);
+        };
+
+        // Pengaturan URL Firebase di Tab Database Admin
+        window.saveFirebaseUrl = async function() {
+            const input = document.getElementById('firebaseUrlInput').value.trim().replace(/\/+$/, '');
+            if (!input || !input.startsWith('https://')) {
+                showToast("Masukkan URL Firebase yang valid (diawali https://)!", "error");
+                return;
+            }
+            localStorage.setItem(STORAGE_KEYS.FIREBASE_URL, input);
+            updateDatabaseBadge();
+            await syncFromCloud(false);
+            startAutoSync();
+        };
+
+        window.testFirebaseConnection = async function() {
+            const input = document.getElementById('firebaseUrlInput').value.trim().replace(/\/+$/, '');
+            if (!input || !input.startsWith('https://')) {
+                showToast("Masukkan URL Firebase terlebih dahulu!", "error");
+                return;
+            }
+            try {
+                const res = await fetch(`${input}/packages.json`);
+                if (res.ok) {
+                    showToast("Koneksi Berhasil! URL Firebase aktif dan siap digunakan.", "success");
+                } else {
+                    showToast(`Koneksi ditolak (Status: ${res.status}). Pastikan database dalam Test Mode.`, "error");
+                }
+            } catch (e) {
+                showToast("Tidak dapat menjangkau URL tersebut. Periksa jaringan atau URL Anda.", "error");
+            }
+        };
+
+        window.clearFirebaseUrl = function() {
+            localStorage.removeItem(STORAGE_KEYS.FIREBASE_URL);
+            document.getElementById('firebaseUrlInput').value = '';
+            if (syncInterval) clearInterval(syncInterval);
+            updateDatabaseBadge();
+            showToast("Koneksi cloud diputus. Beralih ke Mode Lokal.", "info");
+        };
+
+        function updateDatabaseBadge() {
+            const badge = document.getElementById('dbStatusBadge');
+            const fbUrl = getActiveFirebaseUrl();
+            if (fbUrl) {
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                badge.innerHTML = `<i class="fa-solid fa-cloud mr-1"></i> Terhubung Cloud Online`;
+            } else {
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30';
+                badge.innerHTML = `<i class="fa-solid fa-hard-drive mr-1"></i> Mode Lokal (Perangkat Ini)`;
+            }
         }
 
         // ==================== FUNGSI UI TOKO PUBLIK ====================
@@ -658,7 +827,6 @@
             selectedGame = game;
             selectedPackage = null;
 
-            // Update styling card game
             const ffCard = document.getElementById('gameCard-ff');
             const mlCard = document.getElementById('gameCard-ml');
             const checkFf = document.getElementById('check-ff');
@@ -730,7 +898,6 @@
             updateOrderSummary();
         };
 
-        // Listener input akun untuk update ringkasan real-time
         document.getElementById('inputUserId').addEventListener('input', updateOrderSummary);
         document.getElementById('inputZoneId').addEventListener('input', updateOrderSummary);
 
@@ -758,18 +925,13 @@
             }
         }
 
-        // Proses Pembuatan Pesanan ke Firestore
+        // Proses Pembuatan Pesanan
         window.submitOrder = async function() {
-            if (!currentUser) {
-                showToast("Menghubungkan ke server, silakan coba beberapa detik lagi.", "warning");
-                return;
-            }
-
             const userId = document.getElementById('inputUserId').value.trim();
             const zoneId = document.getElementById('inputZoneId').value.trim();
             const whatsapp = document.getElementById('inputWhatsapp').value.trim();
 
-            // Validasi Input
+            // Validasi Wajib
             if (!userId) {
                 showToast("Harap masukkan User ID game kamu!", "error");
                 document.getElementById('inputUserId').focus();
@@ -795,7 +957,9 @@
             btnOrder.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Memproses Pesanan...</span>`;
 
             const gameFullName = selectedGame === 'ff' ? 'Free Fire' : 'Mobile Legends';
+            const orderId = 'ORD-' + Date.now();
             const orderPayload = {
+                id: orderId,
                 game: selectedGame,
                 gameName: gameFullName,
                 userId: userId,
@@ -808,9 +972,20 @@
             };
 
             try {
-                // RULE 1: Simpan ke koleksi publik agar langsung muncul di dashboard admin
-                const ordersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
-                await addDoc(ordersColRef, orderPayload);
+                // Simpan ke localStorage
+                ordersData.unshift(orderPayload);
+                saveOrdersToLocal();
+                updateOrderBadge();
+
+                // Jika terhubung ke Firebase Cloud, kirim juga ke server online
+                const fbUrl = getActiveFirebaseUrl();
+                if (fbUrl) {
+                    await fetch(`${fbUrl}/orders/${orderId}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(orderPayload)
+                    });
+                }
 
                 // Tampilkan Modal Konfirmasi Sukses
                 document.getElementById('modalSuccessWa').textContent = whatsapp;
@@ -822,7 +997,7 @@
                 `;
                 document.getElementById('orderSuccessModal').classList.remove('hidden');
 
-                // Reset form sebagian
+                // Reset form input akun & pilihan
                 document.getElementById('inputUserId').value = '';
                 document.getElementById('inputZoneId').value = '';
                 selectedPackage = null;
@@ -831,7 +1006,7 @@
 
             } catch (error) {
                 console.error("Order Submit Error:", error);
-                showToast("Terjadi kesalahan saat mengirim pesanan. Coba lagi.", "error");
+                showToast("Pesanan tersimpan lokal, namun gagal sinkron ke cloud.", "warning");
             } finally {
                 btnOrder.disabled = false;
                 btnOrder.innerHTML = `<i class="fa-solid fa-cart-shopping"></i> <span>Beli Sekarang</span>`;
@@ -888,20 +1063,34 @@
         window.switchAdminTab = function(tab) {
             const ordersTab = document.getElementById('adminOrdersTab');
             const pricingTab = document.getElementById('adminPricingTab');
+            const databaseTab = document.getElementById('adminDatabaseTab');
+            
             const btnOrders = document.getElementById('tabBtnOrders');
             const btnPricing = document.getElementById('tabBtnPricing');
+            const btnDatabase = document.getElementById('tabBtnDatabase');
+
+            const activeClass = 'px-4 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 font-semibold text-sm flex items-center gap-2 transition';
+            const inactiveClass = 'px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white font-semibold text-sm flex items-center gap-2 transition';
+
+            ordersTab.classList.add('hidden');
+            pricingTab.classList.add('hidden');
+            databaseTab.classList.add('hidden');
+
+            btnOrders.className = inactiveClass;
+            btnPricing.className = inactiveClass;
+            btnDatabase.className = inactiveClass;
 
             if (tab === 'orders') {
                 ordersTab.classList.remove('hidden');
-                pricingTab.classList.add('hidden');
-                btnOrders.className = 'px-4 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 font-semibold text-sm flex items-center gap-2 transition';
-                btnPricing.className = 'px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white font-semibold text-sm flex items-center gap-2 transition';
-            } else {
+                btnOrders.className = activeClass;
+                renderAdminOrders();
+            } else if (tab === 'pricing') {
                 pricingTab.classList.remove('hidden');
-                ordersTab.classList.add('hidden');
-                btnPricing.className = 'px-4 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 font-semibold text-sm flex items-center gap-2 transition';
-                btnOrders.className = 'px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white font-semibold text-sm flex items-center gap-2 transition';
+                btnPricing.className = activeClass;
                 renderAdminPackages();
+            } else if (tab === 'database') {
+                databaseTab.classList.remove('hidden');
+                btnDatabase.className = activeClass;
             }
         };
 
@@ -931,13 +1120,11 @@
                     ? `${order.userId} (${order.zoneId})` 
                     : order.userId;
 
-                // Format Nomor WA untuk link wa.me (ubah 08... menjadi 628...)
                 let cleanWa = String(order.whatsapp).replace(/\D/g, '');
                 if (cleanWa.startsWith('0')) {
                     cleanWa = '62' + cleanWa.substring(1);
                 }
 
-                // Template pesan WhatsApp otomatis untuk pembeli
                 const waMessage = encodeURIComponent(
                     `Halo Kak! Terima kasih sudah order di *Dx7Silent*.\n\n` +
                     `Detail Pesanan Kamu:\n` +
@@ -950,7 +1137,6 @@
                     `Kirim bukti transfer di sini ya kak agar diamond langsung admin proses! 🙏`
                 );
 
-                // Warna Badge Status
                 let statusBadgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
                 if (order.status === 'Diproses') statusBadgeClass = 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40';
                 if (order.status === 'Selesai') statusBadgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
@@ -959,7 +1145,6 @@
                 return `
                     <div class="bg-[#111622] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-lg">
                         <div class="space-y-3">
-                            <!-- Top Row: Game & Waktu -->
                             <div class="flex items-center justify-between gap-2">
                                 <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${order.game === 'ff' ? 'bg-orange-500/20 text-orange-300' : 'bg-blue-500/20 text-blue-300'}">
                                     ${escapeHtml(order.gameName)}
@@ -969,7 +1154,6 @@
                                 </span>
                             </div>
 
-                            <!-- Detail Akun & Item -->
                             <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800/80 space-y-1.5 text-xs">
                                 <div class="flex justify-between">
                                     <span class="text-slate-400">ID Pemain:</span>
@@ -989,7 +1173,6 @@
                                 </div>
                             </div>
 
-                            <!-- Status Selector -->
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-xs text-slate-400">Status:</span>
                                 <select onchange="updateOrderStatus('${order.id}', this.value)" 
@@ -1002,7 +1185,6 @@
                             </div>
                         </div>
 
-                        <!-- Action Buttons -->
                         <div class="flex items-center gap-2 pt-2 border-t border-slate-800">
                             <a href="https://wa.me/${cleanWa}?text=${waMessage}" target="_blank" rel="noopener noreferrer"
                                 class="flex-grow py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
@@ -1021,28 +1203,41 @@
 
         // Update Status Pesanan
         window.updateOrderStatus = async function(orderId, newStatus) {
-            if (!currentUser) return;
-            try {
-                const orderDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId);
-                await updateDoc(orderDocRef, { status: newStatus });
+            const idx = ordersData.findIndex(o => o.id === orderId);
+            if (idx !== -1) {
+                ordersData[idx].status = newStatus;
+                saveOrdersToLocal();
+                updateOrderBadge();
+                renderAdminOrders();
+
+                const fbUrl = getActiveFirebaseUrl();
+                if (fbUrl) {
+                    try {
+                        await fetch(`${fbUrl}/orders/${orderId}/status.json`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(newStatus)
+                        });
+                    } catch (e) {}
+                }
                 showToast(`Status diubah menjadi: ${newStatus}`, "success");
-            } catch (error) {
-                console.error("Update status error:", error);
-                showToast("Gagal memperbarui status pesanan.", "error");
             }
         };
 
         // Hapus Pesanan
         window.deleteOrder = async function(orderId) {
-            if (!currentUser) return;
-            try {
-                const orderDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId);
-                await deleteDoc(orderDocRef);
-                showToast("Pesanan berhasil dihapus.", "info");
-            } catch (error) {
-                console.error("Delete order error:", error);
-                showToast("Gagal menghapus pesanan.", "error");
+            ordersData = ordersData.filter(o => o.id !== orderId);
+            saveOrdersToLocal();
+            updateOrderBadge();
+            renderAdminOrders();
+
+            const fbUrl = getActiveFirebaseUrl();
+            if (fbUrl) {
+                try {
+                    await fetch(`${fbUrl}/orders/${orderId}.json`, { method: 'DELETE' });
+                } catch (e) {}
             }
+            showToast("Pesanan berhasil dihapus.", "info");
         };
 
         // ==================== CRUD HARGA & PAKET ADMIN ====================
@@ -1085,7 +1280,6 @@
         }
 
         window.addNewPackage = async function() {
-            if (!currentUser) return;
             const game = document.getElementById('newPkgGame').value;
             const name = document.getElementById('newPkgName').value.trim();
             const price = Number(document.getElementById('newPkgPrice').value);
@@ -1095,25 +1289,32 @@
                 return;
             }
 
-            try {
-                const pkgColRef = collection(db, 'artifacts', appId, 'public', 'data', 'packages');
-                await addDoc(pkgColRef, {
-                    game: game,
-                    name: name,
-                    price: price
-                });
+            const newId = `${game}_${Date.now()}`;
+            const newPkg = { id: newId, game: game, name: name, price: price };
 
-                document.getElementById('newPkgName').value = '';
-                document.getElementById('newPkgPrice').value = '';
-                showToast("Paket baru berhasil ditambahkan!", "success");
-            } catch (error) {
-                console.error("Add package error:", error);
-                showToast("Gagal menambahkan paket baru.", "error");
+            packagesData.push(newPkg);
+            sortData();
+            savePackagesToLocal();
+            renderStorePackages();
+            renderAdminPackages();
+
+            const fbUrl = getActiveFirebaseUrl();
+            if (fbUrl) {
+                try {
+                    await fetch(`${fbUrl}/packages/${newId}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ game, name, price })
+                    });
+                } catch (e) {}
             }
+
+            document.getElementById('newPkgName').value = '';
+            document.getElementById('newPkgPrice').value = '';
+            showToast("Paket baru berhasil ditambahkan!", "success");
         };
 
         window.savePackageEdit = async function(pkgId) {
-            if (!currentUser) return;
             const newName = document.getElementById(`editName-${pkgId}`).value.trim();
             const newPrice = Number(document.getElementById(`editPrice-${pkgId}`).value);
 
@@ -1122,29 +1323,46 @@
                 return;
             }
 
-            try {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'packages', pkgId);
-                await updateDoc(docRef, {
-                    name: newName,
-                    price: newPrice
-                });
+            const idx = packagesData.findIndex(p => p.id === pkgId);
+            if (idx !== -1) {
+                packagesData[idx].name = newName;
+                packagesData[idx].price = newPrice;
+                sortData();
+                savePackagesToLocal();
+                renderStorePackages();
+                renderAdminPackages();
+
+                const fbUrl = getActiveFirebaseUrl();
+                if (fbUrl) {
+                    try {
+                        await fetch(`${fbUrl}/packages/${pkgId}.json`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                game: packagesData[idx].game,
+                                name: newName,
+                                price: newPrice
+                            })
+                        });
+                    } catch (e) {}
+                }
                 showToast("Harga & nama paket berhasil diperbarui!", "success");
-            } catch (error) {
-                console.error("Update package error:", error);
-                showToast("Gagal menyimpan perubahan paket.", "error");
             }
         };
 
         window.deletePackage = async function(pkgId) {
-            if (!currentUser) return;
-            try {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'packages', pkgId);
-                await deleteDoc(docRef);
-                showToast("Paket berhasil dihapus.", "info");
-            } catch (error) {
-                console.error("Delete package error:", error);
-                showToast("Gagal menghapus paket.", "error");
+            packagesData = packagesData.filter(p => p.id !== pkgId);
+            savePackagesToLocal();
+            renderStorePackages();
+            renderAdminPackages();
+
+            const fbUrl = getActiveFirebaseUrl();
+            if (fbUrl) {
+                try {
+                    await fetch(`${fbUrl}/packages/${pkgId}.json`, { method: 'DELETE' });
+                } catch (e) {}
             }
+            showToast("Paket berhasil dihapus.", "info");
         };
 
         // ==================== UTILITIES ====================
@@ -1197,7 +1415,6 @@
             }, 3500);
         }
 
-        // Jalankan aplikasi saat halaman dimuat
         window.addEventListener('DOMContentLoaded', initApp);
     </script>
 </body>
