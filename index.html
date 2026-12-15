@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dx7Silent - Top Up Free Fire & Mobile Legends</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon Gaming & UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Orbitron & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        cyber: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#090b10',
+                            card: '#111622',
+                            border: '#1e293b',
+                            accent: '#00f0ff',
+                            purple: '#9d4edd',
+                            warning: '#f59e0b'
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 15px rgba(0, 240, 255, 0.3)',
+                        'neon-purple': '0 0 15px rgba(157, 78, 221, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #090b10;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(157, 78, 221, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.08) 0%, transparent 50%);
+            min-height: 100vh;
+        }
+        .cyber-border {
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            transition: all 0.25s ease;
+        }
+        .cyber-border:hover {
+            border-color: rgba(0, 240, 255, 0.6);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+        .selected-card {
+            border: 2px solid #00f0ff !important;
+            background: linear-gradient(145deg, rgba(0, 240, 255, 0.12) 0%, rgba(17, 22, 34, 0.9) 100%) !important;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090b10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-[#090b10]/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('store')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center shadow-neon">
+                    <i class="fa-solid fa-ghost text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-cyber text-xl sm:text-2xl font-extrabold tracking-wider bg-gradient-to-r from-cyan-400 via-white to-purple-400 bg-clip-text text-transparent">
+                        Dx7Silent
+                    </h1>
+                    <p class="text-[11px] text-slate-400 tracking-wide">FAST & MANUAL GAMING TOP UP</p>
+                </div>
+            </div>
+
+            <!-- Status & Admin Trigger -->
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs text-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Layanan Manual Aktif</span>
+                </div>
+                
+                <!-- Tombol Admin Kecil / Tersembunyi -->
+                <button id="adminNavBtn" onclick="handleAdminNavClick()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-cyan-400 text-xs font-medium transition flex items-center gap-1.5" title="Akses Dashboard Admin">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span id="adminNavText">Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ==================== VIEW 1: STOREFRONT PUBLIK ==================== -->
+        <div id="storeView" class="space-y-6">
+            
+            <!-- Banner Peringatan Penting (Instruksi Pembayaran) -->
+            <div class="rounded-2xl bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-red-500/15 border border-amber-500/40 p-4 sm:p-5 shadow-lg relative overflow-hidden">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 text-amber-400 mt-0.5">
+                        <i class="fa-solid fa-triangle-exclamation text-lg animate-bounce"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h2 class="font-bold text-amber-400 text-sm sm:text-base uppercase tracking-wide">
+                            PERHATIAN INSTRUKSI PEMBAYARAN!
+                        </h2>
+                        <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-white underline decoration-amber-400">JANGAN TF (TRANSFER), sebelum admin kasih info lengkap lewat WhatsApp kamu!</strong> 
+                            Semua pesanan diproses secara <strong>manual</strong> oleh admin Dx7Silent. Pastikan nomor WhatsApp yang kamu masukkan aktif untuk menerima rincian pembayaran dan bukti top up.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Kolom Kiri: Langkah 1 & 2 -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- STEP 1: Pilih Game -->
+                    <section class="bg-[#111622] border border-slate-800 rounded-2xl p-5 shadow-xl">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-500/50 text-cyan-400 font-cyber font-bold text-sm flex items-center justify-center">1</span>
+                            <h3 class="font-bold text-base sm:text-lg text-white">Pilih Game</h3>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3.5">
+                            <!-- Card Free Fire -->
+                            <div id="gameCard-ff" onclick="selectGame('ff')" class="cyber-border selected-card cursor-pointer rounded-xl p-4 bg-slate-900/70 flex flex-col items-center text-center gap-2.5 relative overflow-hidden">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow-lg">
+                                    <i class="fa-solid fa-fire text-white text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm sm:text-base">Free Fire</h4>
+                                    <p class="text-[11px] text-slate-400">Proses Manual Cepat</p>
+                                </div>
+                                <div id="check-ff" class="absolute top-2.5 right-2.5 text-cyan-400 text-sm">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                            </div>
+
+                            <!-- Card Mobile Legends -->
+                            <div id="gameCard-ml" onclick="selectGame('ml')" class="cyber-border cursor-pointer rounded-xl p-4 bg-slate-900/70 flex flex-col items-center text-center gap-2.5 relative overflow-hidden">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg">
+                                    <i class="fa-solid fa-shield-halved text-white text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm sm:text-base">Mobile Legends</h4>
+                                    <p class="text-[11px] text-slate-400">Proses Manual Cepat</p>
+                                </div>
+                                <div id="check-ml" class="hidden absolute top-2.5 right-2.5 text-cyan-400 text-sm">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- STEP 2: Masukkan Data Akun -->
+                    <section class="bg-[#111622] border border-slate-800 rounded-2xl p-5 shadow-xl">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-500/50 text-cyan-400 font-cyber font-bold text-sm flex items-center justify-center">2</span>
+                            <h3 class="font-bold text-base sm:text-lg text-white">Masukkan Data Akun</h3>
+                        </div>
+
+                        <div id="accountInputs" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- User ID (Selalu Tampil) -->
+                            <div id="userIdContainer" class="sm:col-span-2">
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">
+                                    User ID <span class="text-rose-400">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500">
+                                        <i class="fa-solid fa-id-card"></i>
+                                    </span>
+                                    <input type="text" id="inputUserId" inputmode="numeric" placeholder="Contoh: 123456789" 
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white text-sm outline-none transition">
+                                </div>
+                            </div>
+
+                            <!-- Zone ID (Khusus Mobile Legends) -->
+                            <div id="zoneIdContainer" class="hidden">
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">
+                                    Zone / Server ID <span class="text-rose-400">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500">
+                                        <i class="fa-solid fa-globe"></i>
+                                    </span>
+                                    <input type="text" id="inputZoneId" inputmode="numeric" placeholder="Contoh: 2045" 
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white text-sm outline-none transition">
+                                </div>
+                            </div>
+                        </div>
+                        <p id="accountHelperText" class="text-[11px] text-slate-400 mt-2.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-info text-cyan-400"></i>
+                            <span>Buka profil game Free Fire kamu dan salin Player ID yang tertera di bawah nickname.</span>
+                        </p>
+                    </section>
+
+                    <!-- STEP 3: Pilih Nominal Diamond -->
+                    <section class="bg-[#111622] border border-slate-800 rounded-2xl p-5 shadow-xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-500/50 text-cyan-400 font-cyber font-bold text-sm flex items-center justify-center">3</span>
+                                <h3 class="font-bold text-base sm:text-lg text-white">Pilih Nominal Diamond</h3>
+                            </div>
+                            <span id="selectedGameBadge" class="text-xs px-2.5 py-1 rounded-md bg-orange-500/20 text-orange-300 border border-orange-500/30 font-medium">
+                                Free Fire
+                            </span>
+                        </div>
+
+                        <!-- Grid Paket Diamond -->
+                        <div id="packagesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <!-- Diisi otomatis via JavaScript -->
+                            <div class="col-span-full py-8 text-center text-slate-400 text-sm">
+                                <i class="fa-solid fa-spinner fa-spin mr-2 text-cyan-400"></i> Memuat daftar paket...
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- Kolom Kanan: Langkah 4 & Checkout -->
+                <div class="lg:col-span-5 space-y-6">
+                    <section class="bg-[#111622] border border-slate-800 rounded-2xl p-5 shadow-xl sticky top-24">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-7 h-7 rounded-lg bg-purple-500/20 border border-purple-500/50 text-purple-400 font-cyber font-bold text-sm flex items-center justify-center">4</span>
+                            <h3 class="font-bold text-base sm:text-lg text-white">Kontak & Konfirmasi</h3>
+                        </div>
+
+                        <!-- Input Nomor WhatsApp (WAJIB) -->
+                        <div class="mb-5">
+                            <label class="block text-xs font-semibold text-slate-200 mb-1.5">
+                                Nomor WhatsApp Aktif <span class="text-rose-400">* (Wajib Diisi)</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-emerald-400">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                </span>
+                                <input type="tel" id="inputWhatsapp" placeholder="Contoh: 081234567890" 
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 text-white text-sm outline-none transition">
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                                Admin akan menghubungi nomor ini untuk mengirim <strong>info pembayaran</strong> & <strong>bukti top up</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Ringkasan Pesanan -->
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 mb-5 space-y-2.5 text-sm">
+                            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider pb-1 border-b border-slate-800">
+                                Ringkasan Pesanan
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Game:</span>
+                                <span id="summaryGame" class="font-semibold text-white">Free Fire</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">ID Akun:</span>
+                                <span id="summaryAccount" class="font-mono text-cyan-400">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Item:</span>
+                                <span id="summaryItem" class="font-semibold text-white text-right">Belum dipilih</span>
+                            </div>
+                            <div class="pt-2 border-t border-slate-800 flex justify-between items-center">
+                                <span class="text-slate-300 font-medium">Total Harga:</span>
+                                <span id="summaryPrice" class="font-cyber text-lg font-bold text-cyan-400">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <!-- Pengingat Instruksi Pembayaran -->
+                        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 mb-5 flex items-start gap-2.5">
+                            <i class="fa-solid fa-hand-holding-dollar text-amber-400 mt-0.5 text-sm"></i>
+                            <p class="text-[11px] text-amber-200 leading-relaxed">
+                                <strong>Ingat:</strong> Jangan TF sebelum admin kasih info lengkap lewat WhatsApp kamu!
+                            </p>
+                        </div>
+
+                        <!-- Tombol Beli Sekarang -->
+                        <button id="btnOrder" onclick="submitOrder()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-bold text-sm sm:text-base shadow-neon transition transform active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>Beli Sekarang</span>
+                        </button>
+                    </section>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 2: DASHBOARD ADMIN ==================== -->
+        <div id="adminView" class="hidden space-y-6">
+            
+            <!-- Header Dashboard Admin -->
+            <div class="bg-[#111622] border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-bold uppercase">Admin Mode</span>
+                        <h2 class="font-cyber text-xl font-bold text-white">Dashboard Dx7Silent</h2>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">Kelola pesanan masuk secara real-time dan atur daftar harga paket.</p>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button onclick="switchView('store')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-store"></i> Lihat Toko
+                    </button>
+                    <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-medium transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab Admin -->
+            <div class="flex gap-2 border-b border-slate-800 pb-2">
+                <button id="tabBtnOrders" onclick="switchAdminTab('orders')" class="px-4 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 font-semibold text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-inbox"></i>
+                    <span>Pesanan Masuk</span>
+                    <span id="orderCountBadge" class="px-2 py-0.5 rounded-full bg-cyan-500 text-black text-xs font-bold">0</span>
+                </button>
+                <button id="tabBtnPricing" onclick="switchAdminTab('pricing')" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white font-semibold text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Pengaturan Harga & Paket</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: DAFTAR PESANAN MASUK (REAL-TIME) -->
+            <div id="adminOrdersTab" class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-white text-base flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        Antrean Pesanan Pelanggan
+                    </h3>
+                    <span class="text-xs text-slate-400">Otomatis diperbarui real-time</span>
+                </div>
+
+                <div id="ordersListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Daftar pesanan akan dirender di sini -->
+                    <div class="col-span-full bg-[#111622] border border-slate-800 rounded-2xl p-8 text-center text-slate-400 text-sm">
+                        Belum ada pesanan masuk saat ini.
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: PENGATURAN HARGA & PAKET (CRUD) -->
+            <div id="adminPricingTab" class="hidden space-y-6">
+                
+                <!-- Form Tambah Paket Baru -->
+                <div class="bg-[#111622] border border-slate-800 rounded-2xl p-5">
+                    <h3 class="font-bold text-white text-base mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-plus-circle text-cyan-400"></i>
+                        Tambah Paket Diamond Baru
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Pilih Game</label>
+                            <select id="newPkgGame" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm outline-none focus:border-cyan-400">
+                                <option value="ff">Free Fire</option>
+                                <option value="ml">Mobile Legends</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Nama Item / Jumlah Diamond</label>
+                            <input type="text" id="newPkgName" placeholder="Contoh: 140 Diamonds" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm outline-none focus:border-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Harga (Rp)</label>
+                            <input type="number" id="newPkgPrice" placeholder="Contoh: 20000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm outline-none focus:border-cyan-400">
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="addNewPackage()" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plus"></i> Tambah Paket
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Paket untuk Diedit -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Paket Free Fire -->
+                    <div class="bg-[#111622] border border-slate-800 rounded-2xl p-5">
+                        <h4 class="font-bold text-orange-400 text-base mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-fire"></i> Daftar Harga Free Fire
+                        </h4>
+                        <div id="adminFfPackages" class="space-y-2.5">
+                            <!-- Item paket FF -->
+                        </div>
+                    </div>
+
+                    <!-- Paket Mobile Legends -->
+                    <div class="bg-[#111622] border border-slate-800 rounded-2xl p-5">
+                        <h4 class="font-bold text-blue-400 text-base mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved"></i> Daftar Harga Mobile Legends
+                        </h4>
+                        <div id="adminMlPackages" class="space-y-2.5">
+                            <!-- Item paket ML -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-800/80 bg-[#090b10] py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-cyber font-bold text-slate-300">Dx7Silent</span>
+                <span>&copy; 2026. Layanan Top Up Manual Free Fire & Mobile Legends.</span>
+            </div>
+            <div>
+                <span>Proses aman & terpercaya langsung via WhatsApp Admin.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS & NOTIFICATIONS ==================== -->
+
+    <!-- Modal Login Admin -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#111622] border border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-cyber font-bold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-cyan-400"></i> Login Admin
+                </h3>
+                <button onclick="closeModal('adminLoginModal')" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-400">Masukkan password khusus admin untuk mengakses dashboard Dx7Silent.</p>
+            <div>
+                <input type="password" id="adminPasswordInput" placeholder="Masukkan password admin..." 
+                    onkeypress="if(event.key === 'Enter') verifyAdminLogin()"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 text-white text-sm outline-none">
+            </div>
+            <button onclick="verifyAdminLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold text-sm shadow-neon transition">
+                Masuk Dashboard
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Sukses Pesanan (Untuk Pembeli) -->
+    <div id="orderSuccessModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#111622] border border-cyan-500/50 rounded-2xl max-w-md w-full p-6 shadow-neon space-y-4 text-center">
+            <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="font-cyber font-bold text-xl text-white">Pesanan Berhasil Dibuat!</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Pesanan kamu sudah masuk ke sistem <strong>Dx7Silent</strong> dan sedang menunggu antrean admin.
+            </p>
+            
+            <!-- Kotak Peringatan Keras -->
+            <div class="p-4 rounded-xl bg-amber-500/15 border border-amber-500/50 text-left space-y-1.5">
+                <div class="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase">
+                    <i class="fa-solid fa-triangle-exclamation"></i> PENTING! BACA INI:
+                </div>
+                <p class="text-xs text-amber-100 leading-relaxed">
+                    <strong>JANGAN TF (TRANSFER), sebelum admin kasih info lengkap lewat WhatsApp kamu!</strong><br>
+                    Admin akan segera menghubungi nomor WhatsApp (<span id="modalSuccessWa" class="font-mono font-bold text-white"></span>) untuk memberikan rincian pembayaran dan mengirimkan bukti pembelian setelah diproses.
+                </p>
+            </div>
+
+            <div id="modalOrderSummary" class="bg-slate-900/90 rounded-xl p-3 text-left text-xs space-y-1 text-slate-300 border border-slate-800">
+                <!-- Detail ringkasan -->
+            </div>
+
+            <button onclick="closeModal('orderSuccessModal')" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-sm transition">
+                Mengerti, Saya Tunggu WhatsApp Admin
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ==================== FIREBASE & APP LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Konfigurasi Firebase dari Environment
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'dx7silent-topup-store';
+
+        let app, auth, db;
+        let currentUser = null;
+
+        // State Aplikasi
+        let selectedGame = 'ff'; // 'ff' atau 'ml'
+        let selectedPackage = null;
+        let packagesData = [];
+        let ordersData = [];
+        let isAdminLoggedIn = false;
+
+        // Data Default Awal jika database masih kosong
+        const DEFAULT_PACKAGES = [
+            // Free Fire
+            { id: 'ff_5', game: 'ff', name: '5 Diamonds', price: 1000 },
+            { id: 'ff_12', game: 'ff', name: '12 Diamonds', price: 2000 },
+            { id: 'ff_50', game: 'ff', name: '50 Diamonds', price: 8000 },
+            { id: 'ff_70', game: 'ff', name: '70 Diamonds', price: 10000 },
+            { id: 'ff_140', game: 'ff', name: '140 Diamonds', price: 20000 },
+            { id: 'ff_355', game: 'ff', name: '355 Diamonds', price: 50000 },
+            { id: 'ff_720', game: 'ff', name: '720 Diamonds', price: 100000 },
+            { id: 'ff_mm', game: 'ff', name: 'Membership Mingguan', price: 30000 },
+            // Mobile Legends
+            { id: 'ml_5', game: 'ml', name: '5 Diamonds', price: 1500 },
+            { id: 'ml_12', game: 'ml', name: '12 Diamonds', price: 3500 },
+            { id: 'ml_28', game: 'ml', name: '28 Diamonds', price: 8000 },
+            { id: 'ml_59', game: 'ml', name: '59 Diamonds', price: 16000 },
+            { id: 'ml_85', game: 'ml', name: '85 Diamonds', price: 23000 },
+            { id: 'ml_170', game: 'ml', name: '170 Diamonds', price: 46000 },
+            { id: 'ml_296', game: 'ml', name: '296 Diamonds', price: 80000 },
+            { id: 'ml_wdp', game: 'ml', name: 'Weekly Diamond Pass', price: 28000 }
+        ];
+
+        // Inisialisasi Firebase & Auth (RULE 3: Auth Before Queries)
+        async function initApp() {
+            if (!firebaseConfig) {
+                showToast("Konfigurasi database tidak ditemukan.", "error");
+                packagesData = [...DEFAULT_PACKAGES];
+                renderStorePackages();
+                return;
+            }
+
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Autentikasi terlebih dahulu
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        currentUser = user;
+                        await ensureDefaultPackages();
+                        listenToPackages();
+                        listenToOrders();
+                    }
+                });
+            } catch (error) {
+                console.error("Firebase Init Error:", error);
+                showToast("Gagal terhubung ke server cloud.", "error");
+            }
+        }
+
+        // Pastikan paket default tersedia di Firestore jika koleksi masih kosong
+        async function ensureDefaultPackages() {
+            if (!currentUser) return;
+            // RULE 1: Strict Path
+            const pkgColRef = collection(db, 'artifacts', appId, 'public', 'data', 'packages');
+            try {
+                const snapshot = await getDocs(pkgColRef);
+                if (snapshot.empty) {
+                    for (const pkg of DEFAULT_PACKAGES) {
+                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'packages', pkg.id);
+                        await setDoc(docRef, {
+                            game: pkg.game,
+                            name: pkg.name,
+                            price: pkg.price
+                        });
+                    }
+                }
+            } catch (err) {
+                console.error("Error seeding default packages:", err);
+            }
+        }
+
+        // Listener Real-time untuk Daftar Paket & Harga
+        function listenToPackages() {
+            if (!currentUser) return;
+            const pkgColRef = collection(db, 'artifacts', appId, 'public', 'data', 'packages');
+            
+            // RULE 2: No Complex Queries (Fetch all, sort in JS)
+            onSnapshot(pkgColRef, (snapshot) => {
+                const list = [];
+                snapshot.forEach((docSnap) => {
+                    list.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                // Urutkan berdasarkan harga termurah di JS
+                list.sort((a, b) => Number(a.price) - Number(b.price));
+                packagesData = list;
+
+                // Perbarui pilihan paket jika harga berubah
+                if (selectedPackage) {
+                    const updated = packagesData.find(p => p.id === selectedPackage.id);
+                    selectedPackage = updated || null;
+                    updateOrderSummary();
+                }
+
+                renderStorePackages();
+                if (isAdminLoggedIn) {
+                    renderAdminPackages();
+                }
+            }, (error) => {
+                console.error("Error listening packages:", error);
+            });
+        }
+
+        // Listener Real-time untuk Pesanan Masuk
+        function listenToOrders() {
+            if (!currentUser) return;
+            const ordersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+
+            onSnapshot(ordersColRef, (snapshot) => {
+                const list = [];
+                snapshot.forEach((docSnap) => {
+                    list.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                // Urutkan dari pesanan terbaru (createdAt descending) di JS
+                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                ordersData = list;
+
+                updateOrderBadge();
+                if (isAdminLoggedIn) {
+                    renderAdminOrders();
+                }
+            }, (error) => {
+                console.error("Error listening orders:", error);
+            });
+        }
+
+        // ==================== FUNGSI UI TOKO PUBLIK ====================
+
+        window.selectGame = function(game) {
+            selectedGame = game;
+            selectedPackage = null;
+
+            // Update styling card game
+            const ffCard = document.getElementById('gameCard-ff');
+            const mlCard = document.getElementById('gameCard-ml');
+            const checkFf = document.getElementById('check-ff');
+            const checkMl = document.getElementById('check-ml');
+            const userIdContainer = document.getElementById('userIdContainer');
+            const zoneIdContainer = document.getElementById('zoneIdContainer');
+            const helperText = document.getElementById('accountHelperText');
+            const badge = document.getElementById('selectedGameBadge');
+
+            if (game === 'ff') {
+                ffCard.classList.add('selected-card');
+                mlCard.classList.remove('selected-card');
+                checkFf.classList.remove('hidden');
+                checkMl.classList.add('hidden');
+
+                userIdContainer.classList.add('sm:col-span-2');
+                zoneIdContainer.classList.add('hidden');
+                
+                badge.textContent = 'Free Fire';
+                badge.className = 'text-xs px-2.5 py-1 rounded-md bg-orange-500/20 text-orange-300 border border-orange-500/30 font-medium';
+                helperText.innerHTML = `<i class="fa-solid fa-circle-info text-cyan-400"></i><span>Buka profil game Free Fire kamu dan salin Player ID yang tertera di bawah nickname.</span>`;
+            } else {
+                mlCard.classList.add('selected-card');
+                ffCard.classList.remove('selected-card');
+                checkMl.classList.remove('hidden');
+                checkFf.classList.add('hidden');
+
+                userIdContainer.classList.remove('sm:col-span-2');
+                zoneIdContainer.classList.remove('hidden');
+
+                badge.textContent = 'Mobile Legends';
+                badge.className = 'text-xs px-2.5 py-1 rounded-md bg-blue-500/20 text-blue-300 border border-blue-500/30 font-medium';
+                helperText.innerHTML = `<i class="fa-solid fa-circle-info text-cyan-400"></i><span>Masukkan User ID dan Zone ID (angka di dalam tanda kurung) dari profil Mobile Legends kamu.</span>`;
+            }
+
+            renderStorePackages();
+            updateOrderSummary();
+        };
+
+        function renderStorePackages() {
+            const grid = document.getElementById('packagesGrid');
+            const filtered = packagesData.filter(p => p.game === selectedGame);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-6 text-center text-slate-400 text-xs">Belum ada paket tersedia untuk game ini.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(pkg => {
+                const isSelected = selectedPackage && selectedPackage.id === pkg.id;
+                return `
+                    <div onclick="selectPackage('${pkg.id}')" 
+                        class="cyber-border cursor-pointer rounded-xl p-3.5 bg-slate-900/80 flex flex-col justify-between gap-2 relative ${isSelected ? 'selected-card' : ''}">
+                        <div class="flex items-start justify-between gap-1">
+                            <span class="font-bold text-white text-xs sm:text-sm leading-snug">${escapeHtml(pkg.name)}</span>
+                            <i class="fa-solid fa-gem text-cyan-400 text-xs mt-0.5 shrink-0"></i>
+                        </div>
+                        <div class="pt-1 border-t border-slate-800/80">
+                            <span class="font-cyber text-xs sm:text-sm font-bold text-cyan-300">${formatRupiah(pkg.price)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.selectPackage = function(pkgId) {
+            selectedPackage = packagesData.find(p => p.id === pkgId) || null;
+            renderStorePackages();
+            updateOrderSummary();
+        };
+
+        // Listener input akun untuk update ringkasan real-time
+        document.getElementById('inputUserId').addEventListener('input', updateOrderSummary);
+        document.getElementById('inputZoneId').addEventListener('input', updateOrderSummary);
+
+        function updateOrderSummary() {
+            const gameName = selectedGame === 'ff' ? 'Free Fire' : 'Mobile Legends';
+            const userId = document.getElementById('inputUserId').value.trim();
+            const zoneId = document.getElementById('inputZoneId').value.trim();
+
+            document.getElementById('summaryGame').textContent = gameName;
+            
+            if (userId) {
+                document.getElementById('summaryAccount').textContent = selectedGame === 'ml' && zoneId 
+                    ? `${userId} (${zoneId})` 
+                    : userId;
+            } else {
+                document.getElementById('summaryAccount').textContent = '-';
+            }
+
+            if (selectedPackage) {
+                document.getElementById('summaryItem').textContent = selectedPackage.name;
+                document.getElementById('summaryPrice').textContent = formatRupiah(selectedPackage.price);
+            } else {
+                document.getElementById('summaryItem').textContent = 'Belum dipilih';
+                document.getElementById('summaryPrice').textContent = 'Rp 0';
+            }
+        }
+
+        // Proses Pembuatan Pesanan ke Firestore
+        window.submitOrder = async function() {
+            if (!currentUser) {
+                showToast("Menghubungkan ke server, silakan coba beberapa detik lagi.", "warning");
+                return;
+            }
+
+            const userId = document.getElementById('inputUserId').value.trim();
+            const zoneId = document.getElementById('inputZoneId').value.trim();
+            const whatsapp = document.getElementById('inputWhatsapp').value.trim();
+
+            // Validasi Input
+            if (!userId) {
+                showToast("Harap masukkan User ID game kamu!", "error");
+                document.getElementById('inputUserId').focus();
+                return;
+            }
+            if (selectedGame === 'ml' && !zoneId) {
+                showToast("Harap masukkan Zone / Server ID Mobile Legends!", "error");
+                document.getElementById('inputZoneId').focus();
+                return;
+            }
+            if (!selectedPackage) {
+                showToast("Silakan pilih nominal diamond terlebih dahulu!", "error");
+                return;
+            }
+            if (!whatsapp || whatsapp.length < 8) {
+                showToast("Wajib mengisi nomor WhatsApp aktif kamu!", "error");
+                document.getElementById('inputWhatsapp').focus();
+                return;
+            }
+
+            const btnOrder = document.getElementById('btnOrder');
+            btnOrder.disabled = true;
+            btnOrder.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Memproses Pesanan...</span>`;
+
+            const gameFullName = selectedGame === 'ff' ? 'Free Fire' : 'Mobile Legends';
+            const orderPayload = {
+                game: selectedGame,
+                gameName: gameFullName,
+                userId: userId,
+                zoneId: selectedGame === 'ml' ? zoneId : '',
+                itemName: selectedPackage.name,
+                price: Number(selectedPackage.price),
+                whatsapp: whatsapp,
+                status: 'Menunggu Konfirmasi Admin',
+                createdAt: Date.now()
+            };
+
+            try {
+                // RULE 1: Simpan ke koleksi publik agar langsung muncul di dashboard admin
+                const ordersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+                await addDoc(ordersColRef, orderPayload);
+
+                // Tampilkan Modal Konfirmasi Sukses
+                document.getElementById('modalSuccessWa').textContent = whatsapp;
+                document.getElementById('modalOrderSummary').innerHTML = `
+                    <div class="flex justify-between"><span class="text-slate-400">Game:</span> <span class="font-semibold text-white">${gameFullName}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">ID Akun:</span> <span class="font-mono text-cyan-400">${userId}${selectedGame === 'ml' ? ' ('+zoneId+')' : ''}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Item:</span> <span class="font-semibold text-white">${escapeHtml(selectedPackage.name)}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Total:</span> <span class="font-bold text-cyan-300">${formatRupiah(selectedPackage.price)}</span></div>
+                `;
+                document.getElementById('orderSuccessModal').classList.remove('hidden');
+
+                // Reset form sebagian
+                document.getElementById('inputUserId').value = '';
+                document.getElementById('inputZoneId').value = '';
+                selectedPackage = null;
+                renderStorePackages();
+                updateOrderSummary();
+
+            } catch (error) {
+                console.error("Order Submit Error:", error);
+                showToast("Terjadi kesalahan saat mengirim pesanan. Coba lagi.", "error");
+            } finally {
+                btnOrder.disabled = false;
+                btnOrder.innerHTML = `<i class="fa-solid fa-cart-shopping"></i> <span>Beli Sekarang</span>`;
+            }
+        };
+
+        // ==================== FUNGSI ADMIN & AUTH ====================
+
+        window.handleAdminNavClick = function() {
+            if (isAdminLoggedIn) {
+                switchView('admin');
+            } else {
+                document.getElementById('adminPasswordInput').value = '';
+                document.getElementById('adminLoginModal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+            }
+        };
+
+        window.verifyAdminLogin = function() {
+            const pw = document.getElementById('adminPasswordInput').value;
+            if (pw === 'kucingmaniz') {
+                isAdminLoggedIn = true;
+                closeModal('adminLoginModal');
+                document.getElementById('adminNavText').textContent = 'Dashboard';
+                switchView('admin');
+                showToast("Selamat datang kembali, Admin Dx7Silent!", "success");
+            } else {
+                showToast("Password admin salah!", "error");
+            }
+        };
+
+        window.logoutAdmin = function() {
+            isAdminLoggedIn = false;
+            document.getElementById('adminNavText').textContent = 'Admin';
+            switchView('store');
+            showToast("Berhasil keluar dari mode admin.", "info");
+        };
+
+        window.switchView = function(view) {
+            const storeView = document.getElementById('storeView');
+            const adminView = document.getElementById('adminView');
+
+            if (view === 'admin' && isAdminLoggedIn) {
+                storeView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                renderAdminOrders();
+                renderAdminPackages();
+            } else {
+                adminView.classList.add('hidden');
+                storeView.classList.remove('hidden');
+            }
+        };
+
+        window.switchAdminTab = function(tab) {
+            const ordersTab = document.getElementById('adminOrdersTab');
+            const pricingTab = document.getElementById('adminPricingTab');
+            const btnOrders = document.getElementById('tabBtnOrders');
+            const btnPricing = document.getElementById('tabBtnPricing');
+
+            if (tab === 'orders') {
+                ordersTab.classList.remove('hidden');
+                pricingTab.classList.add('hidden');
+                btnOrders.className = 'px-4 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 font-semibold text-sm flex items-center gap-2 transition';
+                btnPricing.className = 'px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white font-semibold text-sm flex items-center gap-2 transition';
+            } else {
+                pricingTab.classList.remove('hidden');
+                ordersTab.classList.add('hidden');
+                btnPricing.className = 'px-4 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 font-semibold text-sm flex items-center gap-2 transition';
+                btnOrders.className = 'px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white font-semibold text-sm flex items-center gap-2 transition';
+                renderAdminPackages();
+            }
+        };
+
+        function updateOrderBadge() {
+            const pendingCount = ordersData.filter(o => o.status === 'Menunggu Konfirmasi Admin').length;
+            const badge = document.getElementById('orderCountBadge');
+            badge.textContent = pendingCount > 0 ? pendingCount : ordersData.length;
+        }
+
+        // Render Daftar Pesanan di Dashboard Admin
+        function renderAdminOrders() {
+            const container = document.getElementById('ordersListContainer');
+            if (ordersData.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-[#111622] border border-slate-800 rounded-2xl p-8 text-center text-slate-400 text-sm">
+                        Belum ada pesanan masuk saat ini.
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = ordersData.map(order => {
+                const timeStr = order.createdAt ? new Date(order.createdAt).toLocaleString('id-ID', {
+                    day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+                }) : '-';
+
+                const accountStr = order.game === 'ml' && order.zoneId 
+                    ? `${order.userId} (${order.zoneId})` 
+                    : order.userId;
+
+                // Format Nomor WA untuk link wa.me (ubah 08... menjadi 628...)
+                let cleanWa = String(order.whatsapp).replace(/\D/g, '');
+                if (cleanWa.startsWith('0')) {
+                    cleanWa = '62' + cleanWa.substring(1);
+                }
+
+                // Template pesan WhatsApp otomatis untuk pembeli
+                const waMessage = encodeURIComponent(
+                    `Halo Kak! Terima kasih sudah order di *Dx7Silent*.\n\n` +
+                    `Detail Pesanan Kamu:\n` +
+                    `• Game: ${order.gameName}\n` +
+                    `• ID Akun: ${accountStr}\n` +
+                    `• Item: ${order.itemName}\n` +
+                    `• Total Harga: ${formatRupiah(order.price)}\n\n` +
+                    `Silakan lakukan pembayaran sesuai nominal di atas melalui metode pembayaran berikut:\n` +
+                    `[Isi Nomor DANA / GOPAY / QRIS Kamu Di Sini]\n\n` +
+                    `Kirim bukti transfer di sini ya kak agar diamond langsung admin proses! 🙏`
+                );
+
+                // Warna Badge Status
+                let statusBadgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+                if (order.status === 'Diproses') statusBadgeClass = 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40';
+                if (order.status === 'Selesai') statusBadgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+                if (order.status === 'Dibatalkan') statusBadgeClass = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+
+                return `
+                    <div class="bg-[#111622] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-lg">
+                        <div class="space-y-3">
+                            <!-- Top Row: Game & Waktu -->
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${order.game === 'ff' ? 'bg-orange-500/20 text-orange-300' : 'bg-blue-500/20 text-blue-300'}">
+                                    ${escapeHtml(order.gameName)}
+                                </span>
+                                <span class="text-[11px] text-slate-400">
+                                    <i class="fa-regular fa-clock mr-1"></i>${timeStr}
+                                </span>
+                            </div>
+
+                            <!-- Detail Akun & Item -->
+                            <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800/80 space-y-1.5 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">ID Pemain:</span>
+                                    <span class="font-mono font-bold text-cyan-400 select-all">${escapeHtml(accountStr)}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Paket Item:</span>
+                                    <span class="font-semibold text-white">${escapeHtml(order.itemName)}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Harga:</span>
+                                    <span class="font-cyber font-bold text-emerald-400">${formatRupiah(order.price)}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">No. WhatsApp:</span>
+                                    <span class="font-mono text-slate-200 select-all">${escapeHtml(order.whatsapp)}</span>
+                                </div>
+                            </div>
+
+                            <!-- Status Selector -->
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs text-slate-400">Status:</span>
+                                <select onchange="updateOrderStatus('${order.id}', this.value)" 
+                                    class="px-3 py-1.5 rounded-lg border text-xs font-semibold outline-none cursor-pointer bg-slate-900 ${statusBadgeClass}">
+                                    <option value="Menunggu Konfirmasi Admin" ${order.status === 'Menunggu Konfirmasi Admin' ? 'selected' : ''}>Menunggu Konfirmasi Admin</option>
+                                    <option value="Diproses" ${order.status === 'Diproses' ? 'selected' : ''}>Diproses</option>
+                                    <option value="Selesai" ${order.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                                    <option value="Dibatalkan" ${order.status === 'Dibatalkan' ? 'selected' : ''}>Dibatalkan</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex items-center gap-2 pt-2 border-t border-slate-800">
+                            <a href="https://wa.me/${cleanWa}?text=${waMessage}" target="_blank" rel="noopener noreferrer"
+                                class="flex-grow py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Hubungi via WhatsApp</span>
+                            </a>
+                            <button onclick="deleteOrder('${order.id}')" title="Hapus Pesanan"
+                                class="p-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/30 text-rose-400 transition">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update Status Pesanan
+        window.updateOrderStatus = async function(orderId, newStatus) {
+            if (!currentUser) return;
+            try {
+                const orderDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId);
+                await updateDoc(orderDocRef, { status: newStatus });
+                showToast(`Status diubah menjadi: ${newStatus}`, "success");
+            } catch (error) {
+                console.error("Update status error:", error);
+                showToast("Gagal memperbarui status pesanan.", "error");
+            }
+        };
+
+        // Hapus Pesanan
+        window.deleteOrder = async function(orderId) {
+            if (!currentUser) return;
+            try {
+                const orderDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId);
+                await deleteDoc(orderDocRef);
+                showToast("Pesanan berhasil dihapus.", "info");
+            } catch (error) {
+                console.error("Delete order error:", error);
+                showToast("Gagal menghapus pesanan.", "error");
+            }
+        };
+
+        // ==================== CRUD HARGA & PAKET ADMIN ====================
+
+        function renderAdminPackages() {
+            const ffContainer = document.getElementById('adminFfPackages');
+            const mlContainer = document.getElementById('adminMlPackages');
+
+            const ffList = packagesData.filter(p => p.game === 'ff');
+            const mlList = packagesData.filter(p => p.game === 'ml');
+
+            ffContainer.innerHTML = ffList.length ? ffList.map(pkg => createAdminPackageRow(pkg)).join('') : '<p class="text-xs text-slate-500">Belum ada paket Free Fire.</p>';
+            mlContainer.innerHTML = mlList.length ? mlList.map(pkg => createAdminPackageRow(pkg)).join('') : '<p class="text-xs text-slate-500">Belum ada paket Mobile Legends.</p>';
+        }
+
+        function createAdminPackageRow(pkg) {
+            return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                    <div class="flex-grow">
+                        <input type="text" id="editName-${pkg.id}" value="${escapeHtml(pkg.name)}" 
+                            class="w-full bg-transparent border-b border-transparent focus:border-cyan-400 text-white font-semibold text-xs sm:text-sm outline-none pb-0.5">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="relative w-28">
+                            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">Rp</span>
+                            <input type="number" id="editPrice-${pkg.id}" value="${pkg.price}" 
+                                class="w-full pl-8 pr-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 text-cyan-300 font-mono text-xs outline-none">
+                        </div>
+                        <button onclick="savePackageEdit('${pkg.id}')" title="Simpan Perubahan"
+                            class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-semibold transition">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                        </button>
+                        <button onclick="deletePackage('${pkg.id}')" title="Hapus Paket"
+                            class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-400 text-xs transition">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.addNewPackage = async function() {
+            if (!currentUser) return;
+            const game = document.getElementById('newPkgGame').value;
+            const name = document.getElementById('newPkgName').value.trim();
+            const price = Number(document.getElementById('newPkgPrice').value);
+
+            if (!name || !price || price <= 0) {
+                showToast("Isi nama item dan harga yang valid!", "error");
+                return;
+            }
+
+            try {
+                const pkgColRef = collection(db, 'artifacts', appId, 'public', 'data', 'packages');
+                await addDoc(pkgColRef, {
+                    game: game,
+                    name: name,
+                    price: price
+                });
+
+                document.getElementById('newPkgName').value = '';
+                document.getElementById('newPkgPrice').value = '';
+                showToast("Paket baru berhasil ditambahkan!", "success");
+            } catch (error) {
+                console.error("Add package error:", error);
+                showToast("Gagal menambahkan paket baru.", "error");
+            }
+        };
+
+        window.savePackageEdit = async function(pkgId) {
+            if (!currentUser) return;
+            const newName = document.getElementById(`editName-${pkgId}`).value.trim();
+            const newPrice = Number(document.getElementById(`editPrice-${pkgId}`).value);
+
+            if (!newName || !newPrice || newPrice <= 0) {
+                showToast("Nama paket dan harga tidak boleh kosong!", "error");
+                return;
+            }
+
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'packages', pkgId);
+                await updateDoc(docRef, {
+                    name: newName,
+                    price: newPrice
+                });
+                showToast("Harga & nama paket berhasil diperbarui!", "success");
+            } catch (error) {
+                console.error("Update package error:", error);
+                showToast("Gagal menyimpan perubahan paket.", "error");
+            }
+        };
+
+        window.deletePackage = async function(pkgId) {
+            if (!currentUser) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'packages', pkgId);
+                await deleteDoc(docRef);
+                showToast("Paket berhasil dihapus.", "info");
+            } catch (error) {
+                console.error("Delete package error:", error);
+                showToast("Gagal menghapus paket.", "error");
+            }
+        };
+
+        // ==================== UTILITIES ====================
+
+        window.closeModal = function(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        };
+
+        function formatRupiah(angka) {
+            return 'Rp ' + Number(angka).toLocaleString('id-ID');
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            let colors = 'bg-slate-800 border-slate-700 text-white';
+            let icon = 'fa-circle-info text-cyan-400';
+
+            if (type === 'success') {
+                colors = 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200';
+                icon = 'fa-circle-check text-emerald-400';
+            } else if (type === 'error') {
+                colors = 'bg-rose-950/95 border-rose-500/50 text-rose-200';
+                icon = 'fa-circle-exclamation text-rose-400';
+            } else if (type === 'warning') {
+                colors = 'bg-amber-950/95 border-amber-500/50 text-amber-200';
+                icon = 'fa-triangle-exclamation text-amber-400';
+            }
+
+            toast.className = `pointer-events-auto p-3.5 rounded-xl border shadow-xl backdrop-blur-md flex items-center gap-3 text-xs font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${colors}`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base shrink-0"></i><span>${escapeHtml(message)}</span>`;
+            
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Jalankan aplikasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
